@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ocr Documentation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      .intro {
+        font-size: 16px;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #cbd5f5;
+      }
+      ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+      a {
+        color: #93c5fd;
+      }
+      .section {
+        margin-top: 28px;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .code {
+        background: #0b1220;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 16px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>module/ocr - V8 module</h1>
+      <p class="intro">Turn PDF attachments into readable text and optionally pull out structured details with a short AI prompt. It is built for simple workflows where you want to automate invoice or document intake without fuss.</p>
+      <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
+      <div class="section">
+        <h2>Technical reference</h2>
+        <h1>module/ocr - V8 module</h1>
+<p>Turn PDF attachments into readable text and optionally pull out structured details with a short AI prompt. It is built for simple workflows where you want to automate invoice or document intake without fuss.</p>
+<p>Learn more at https://instago.ai.</p>
+<h2>Technical reference</h2>
+<p>Exports</p>
+<ul>
+<li><code>ocrPdfs(attachments, options)</code></li>
+<li><code>processAttachments({ attachments, lang?, firstPageOnly?, saveText? })</code></li>
+<li><code>aiExtract(texts, options)</code></li>
+</ul>
+<p>Usage</p>
+<ul>
+<li><code>ocrPdfs(attachments, { lang?, firstPageOnly?, saveText? })</code> returns an array of <code>{ uid, filename, path, text }</code> for PDF-like attachments.</li>
+<li><code>processAttachments({ attachments, lang?, firstPageOnly?, saveText? })</code> is a wrapper around <code>ocrPdfs</code> with the same behavior.</li>
+<li><code>aiExtract(texts, { system, prompt, apiKey?, model?, debug?, baseUrl? })</code> returns <code>{ uid, filename, data }[]</code> where <code>data</code> is parsed JSON if the AI response contains valid JSON.</li>
+</ul>
+<p>Configuration</p>
+<ul>
+<li>Optional env key: <code>openai.apiKey</code></li>
+<li>You can also pass <code>apiKey</code> directly to <code>aiExtract</code>.</li>
+</ul>
+<p>Examples</p>
+<pre class="code"><code>
+const ocr = require(&#x27;ocr@latest&#x27;);
+
+const texts = await ocr.ocrPdfs(attachments, { lang: &#x27;eng&#x27;, firstPageOnly: true });
+
+const extracted = await ocr.aiExtract(texts, {
+  system: &#x27;Extract invoice_number and total as JSON.&#x27;,
+  prompt: &#x27;Return {&quot;invoice_number&quot;:&quot;...&quot;,&quot;total&quot;:&quot;...&quot;}&#x27;,
+  apiKey: env.openai.apiKey
+});
+</code></pre>
+<pre class="code"><code>
+const ocr = require(&#x27;ocr@latest&#x27;);
+
+const results = await ocr.processAttachments({
+  attachments,
+  saveText: true
+});
+</code></pre>
+      </div>
+      
+    </main>
+  </body>
+</html>

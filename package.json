@@ -1,0 +1,17 @@
+{
+  "name": "@instago/ocr",
+  "version": "1.0.1",
+  "description": "Module ocr",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "instago",
+    "ocr"
+  ],
+  "files": [
+    "index.js",
+    "ReadMe.MD",
+    "LICENSE"
+  ]
+}
