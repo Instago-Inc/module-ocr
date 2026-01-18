@@ -59,12 +59,12 @@
   <body>
     <main>
       <h1>module/ocr - V8 module</h1>
-      <p class="intro">Turn PDF attachments into readable text and optionally pull out structured details with a short AI prompt. It is built for simple workflows where you want to automate invoice or document intake without fuss.</p>
+      <p class="intro">Turn PDF attachments into readable text and, if needed, extract structured fields with a short AI prompt. It is designed for lightweight document handling in workflows without extra setup.</p>
       <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
       <div class="section">
         <h2>Technical reference</h2>
         <h1>module/ocr - V8 module</h1>
-<p>Turn PDF attachments into readable text and optionally pull out structured details with a short AI prompt. It is built for simple workflows where you want to automate invoice or document intake without fuss.</p>
+<p>Turn PDF attachments into readable text and, if needed, extract structured fields with a short AI prompt. It is designed for lightweight document handling in workflows without extra setup.</p>
 <p>Learn more at https://instago.ai.</p>
 <h2>Technical reference</h2>
 <p>Exports</p>
@@ -75,9 +75,9 @@
 </ul>
 <p>Usage</p>
 <ul>
-<li><code>ocrPdfs(attachments, { lang?, firstPageOnly?, saveText? })</code> returns an array of <code>{ uid, filename, path, text }</code> for PDF-like attachments.</li>
-<li><code>processAttachments({ attachments, lang?, firstPageOnly?, saveText? })</code> is a wrapper around <code>ocrPdfs</code> with the same behavior.</li>
-<li><code>aiExtract(texts, { system, prompt, apiKey?, model?, debug?, baseUrl? })</code> returns <code>{ uid, filename, data }[]</code> where <code>data</code> is parsed JSON if the AI response contains valid JSON.</li>
+<li><code>ocrPdfs(attachments, { lang?, firstPageOnly?, saveText? })</code> returns an array of <code>{ uid, filename, path, text }</code> for PDF-like attachments (expects attachment objects with <code>path</code>, plus <code>filename</code> or <code>contentType</code> to detect PDFs).</li>
+<li><code>processAttachments({ attachments, lang?, firstPageOnly?, saveText? })</code> wraps <code>ocrPdfs</code> with the same behavior.</li>
+<li><code>aiExtract(texts, { system, prompt, apiKey?, model?, debug?, baseUrl? })</code> returns <code>{ uid, filename, data }[]</code>; <code>data</code> is parsed JSON when present, and missing <code>system</code> or <code>prompt</code> yields an empty array.</li>
 </ul>
 <p>Configuration</p>
 <ul>

@@ -2,8 +2,8 @@
 // Helpers for OCRing PDFs and AI-based extraction of invoice fields
 
 (function () {
-  const httpx = require('http@1.0.0');
-  const log = require('log@1.0.0').create('ocr');
+  const httpx = require('http@latest');
+  const log = require('log@latest').create('ocr');
   function isPdf(att) {
     const name = (att && att.filename) ? ('' + att.filename) : '';
     const type = (att && att.contentType) ? ('' + att.contentType) : '';
@@ -49,7 +49,7 @@
     if (!list.length) return [];
 
     let openai = null;
-    try { openai = require('openai@1.0.0'); } catch (e) { openai = null; }
+    try { openai = require('openai@latest'); } catch (e) { openai = null; }
 
     const system = (options && options.system) || '';
     const prompt = (options && options.prompt) || '';

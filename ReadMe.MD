@@ -1,6 +1,6 @@
 # module/ocr - V8 module
 
-Turn PDF attachments into readable text and optionally pull out structured details with a short AI prompt. It is built for simple workflows where you want to automate invoice or document intake without fuss.
+Turn PDF attachments into readable text and, if needed, extract structured fields with a short AI prompt. It is designed for lightweight document handling in workflows without extra setup.
 
 Learn more at https://instago.ai.
 
@@ -12,9 +12,9 @@ Exports
 - `aiExtract(texts, options)`
 
 Usage
-- `ocrPdfs(attachments, { lang?, firstPageOnly?, saveText? })` returns an array of `{ uid, filename, path, text }` for PDF-like attachments.
-- `processAttachments({ attachments, lang?, firstPageOnly?, saveText? })` is a wrapper around `ocrPdfs` with the same behavior.
-- `aiExtract(texts, { system, prompt, apiKey?, model?, debug?, baseUrl? })` returns `{ uid, filename, data }[]` where `data` is parsed JSON if the AI response contains valid JSON.
+- `ocrPdfs(attachments, { lang?, firstPageOnly?, saveText? })` returns an array of `{ uid, filename, path, text }` for PDF-like attachments (expects attachment objects with `path`, plus `filename` or `contentType` to detect PDFs).
+- `processAttachments({ attachments, lang?, firstPageOnly?, saveText? })` wraps `ocrPdfs` with the same behavior.
+- `aiExtract(texts, { system, prompt, apiKey?, model?, debug?, baseUrl? })` returns `{ uid, filename, data }[]`; `data` is parsed JSON when present, and missing `system` or `prompt` yields an empty array.
 
 Configuration
 - Optional env key: `openai.apiKey`
